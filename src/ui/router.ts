@@ -5,6 +5,7 @@ export type Route =
   | { name: 'library' }
   | { name: 'import' }
   | { name: 'recipe'; id: string }
+  | { name: 'edit'; id: string }
   | { name: 'cook' }
   | { name: 'finished' }
   | { name: 'settings' };
@@ -17,6 +18,8 @@ export function parseHash(hash: string): Route {
       return { name: 'import' };
     case 'recipe':
       return second ? { name: 'recipe', id: decodeURIComponent(second) } : { name: 'library' };
+    case 'edit':
+      return second ? { name: 'edit', id: decodeURIComponent(second) } : { name: 'library' };
     case 'cook':
       return { name: 'cook' };
     case 'finished':
@@ -34,6 +37,8 @@ export function hrefFor(route: Route): string {
       return '#/';
     case 'recipe':
       return `#/recipe/${encodeURIComponent(route.id)}`;
+    case 'edit':
+      return `#/edit/${encodeURIComponent(route.id)}`;
     default:
       return `#/${route.name}`;
   }

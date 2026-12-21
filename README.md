@@ -119,6 +119,13 @@ Without sync, recipes live only on each device, and Safari can clear website dat
    - **Pixel:** tap **Download backup**.
 2. To restore, tap **Restore from backup** and pick that file. Restoring never deletes anything.
 
+## Changing a recipe
+
+There are two ways:
+
+- **Edit it yourself.** Open the recipe and tap **Edit** at the top of Before you start. You get the recipe's JSON, checked as you type. A typo shows the line it's near, and a change that would break the recipe (a missing title, or a step with no text) can't be saved. Tap **Save** when you're done. The edit syncs to your other devices, and the recipe keeps its place in the Library.
+- **Ask Claude.** On the same screen, tap **Copy JSON**, paste it to the recipe-cards agent along with what you want changed, then import its reply and choose **Replace**.
+
 ## Cooking
 
 **Before you start** shows the recipe with tick-boxes for gathering ingredients. **Start cooking** also switches sound on: iPad Safari needs a tap before it will play anything.

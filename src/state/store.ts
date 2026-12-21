@@ -87,13 +87,14 @@ export async function init(): Promise<void> {
   void db.requestPersistence().then((persisted) => set({ persisted }));
 }
 
-export async function saveRecipe(raw: unknown, recipe: Recipe, replaceId?: string): Promise<RecipeRecord> {
+/** Saves an import (new, or replacing `replaceId`), or an edit when `edited` is set (keeps its place in the Library). */
+export async function saveRecipe(raw: unknown, recipe: Recipe, replaceId?: string, edited = false): Promise<RecipeRecord> {
   const existing = findRecipe(replaceId)?.record;
   const now = Date.now();
   const record: RecipeRecord = {
     id: existing?.id ?? crypto.randomUUID(),
     raw,
-    importedAt: now,
+    importedAt: edited && existing ? existing.importedAt : now,
     updatedAt: now,
     ...(existing?.lastCookedAt ? { lastCookedAt: existing.lastCookedAt } : {}),
     dedupeKey: dedupeKey(recipe),

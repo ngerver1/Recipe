@@ -7,6 +7,7 @@ import { TimerAlerts } from './ui/components/timers';
 import { setPendingImport } from './ui/pendingImport';
 import { navigate, useRoute } from './ui/router';
 import { CookScreen } from './ui/screens/Cook';
+import { EditRecipeScreen } from './ui/screens/EditRecipe';
 import { FinishedScreen } from './ui/screens/Finished';
 import { ImportScreen } from './ui/screens/Import';
 import { LibraryScreen } from './ui/screens/Library';
@@ -68,6 +69,9 @@ export function App() {
       break;
     case 'finished':
       screen = <FinishedScreen />;
+      break;
+    case 'edit':
+      screen = <EditRecipeScreen key={route.id} id={route.id} />;
       break;
     case 'settings':
       screen = <SettingsScreen updateReady={updateReady} onUpdate={update} />;

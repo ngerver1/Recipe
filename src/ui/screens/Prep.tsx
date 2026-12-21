@@ -95,7 +95,15 @@ export function PrepScreen({ id }: { id: string }) {
 
   return (
     <div className="screen prep">
-      <TopBar title="Before you start" />
+      <TopBar
+        title="Before you start"
+        actions={
+          <button className="btn btn-plain" onClick={() => navigate({ name: 'edit', id })}>
+            <Icon name="edit" />
+            Edit
+          </button>
+        }
+      />
       <main className="content prep-content">
         <header className="prep-header">
           <h1 className="prep-title">{recipe.title}</h1>

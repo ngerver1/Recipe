@@ -2,11 +2,23 @@ import type { ReactNode } from 'react';
 import { navigate } from '../router';
 import { Icon } from './Icon';
 
-export function TopBar({ title, actions, back = true }: { title: string; actions?: ReactNode; back?: boolean }) {
+export function TopBar({
+  title,
+  actions,
+  back = true,
+  onBack = () => navigate({ name: 'library' }),
+  backLabel = 'Back to Library',
+}: {
+  title: string;
+  actions?: ReactNode;
+  back?: boolean;
+  onBack?: () => void;
+  backLabel?: string;
+}) {
   return (
     <header className="topbar">
       {back && (
-        <button className="btn btn-icon btn-plain" onClick={() => navigate({ name: 'library' })} aria-label="Back to Library">
+        <button className="btn btn-icon btn-plain" onClick={onBack} aria-label={backLabel}>
           <Icon name="back" />
         </button>
       )}
